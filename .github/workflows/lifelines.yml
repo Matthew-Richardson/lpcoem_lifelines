@@ -1,6 +1,10 @@
 name: LPC Lifelines Monitor
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "state/lifelines_state.json"
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -54,3 +58,4 @@ jobs:
           git add state/lifelines_state.json
           git commit -m "Update lifelines alert state"
           git push
+
