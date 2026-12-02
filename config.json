@@ -1,0 +1,38 @@
+{
+  "timezone": "America/Denver",
+  "temperature_lookahead_hours": 6,
+  "source_max_age_minutes": 20,
+  "immediate_meter_threshold": 500,
+  "recovery_minutes": 20,
+  "escalation_min_meters": 100,
+  "escalation_fraction": 0.25,
+  "temperature_tiers": [
+    {
+      "name": "severe cold",
+      "condition": "min_lte",
+      "temperature_f": 15,
+      "meter_threshold": 25,
+      "persistence_minutes": 15
+    },
+    {
+      "name": "cold",
+      "condition": "min_lte",
+      "temperature_f": 32,
+      "meter_threshold": 50,
+      "persistence_minutes": 30
+    },
+    {
+      "name": "high heat",
+      "condition": "max_gte",
+      "temperature_f": 90,
+      "meter_threshold": 50,
+      "persistence_minutes": 30
+    },
+    {
+      "name": "mild",
+      "condition": "default",
+      "meter_threshold": 100,
+      "persistence_minutes": 60
+    }
+  ]
+}

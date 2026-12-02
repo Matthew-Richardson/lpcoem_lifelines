@@ -1,0 +1,56 @@
+name: LPC Lifelines Monitor
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Evaluate and display any due message without sending it"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lpc-lifelines-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      DELIVERY_ENABLED: ${{ vars.DELIVERY_ENABLED || 'false' }}
+      GROUPME_BOT_ID: ${{ secrets.GROUPME_BOT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check LPEA lifeline
+        run: |
+          args=()
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python lifelines.py "${args[@]}"
+
+      - name: Persist state transitions
+        run: |
+          if git diff --quiet -- state/lifelines_state.json; then
+            echo "No state transition to persist."
+            exit 0
+          fi
+          git config user.name "lpc-lifelines-bot"
+          git config user.email "lpc-lifelines-bot@users.noreply.github.com"
+          git add state/lifelines_state.json
+          git commit -m "Update lifelines alert state"
+          git push

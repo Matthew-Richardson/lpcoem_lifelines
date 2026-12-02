@@ -1,0 +1,8 @@
+{
+  "alert_active": false,
+  "candidate_since": null,
+  "last_alert_count": 0,
+  "last_alert_tier": null,
+  "last_event_at": null,
+  "recovery_since": null
+}
