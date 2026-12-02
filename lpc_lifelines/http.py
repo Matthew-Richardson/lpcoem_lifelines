@@ -29,3 +29,16 @@ def get_json(url: str, timeout: int = 20) -> Any:
         raise FeedError(f"GET {url} returned HTTP {exc.code}") from exc
     except (URLError, TimeoutError, json.JSONDecodeError) as exc:
         raise FeedError(f"GET {url} failed: {exc}") from exc
+
+
+def get_text(url: str, timeout: int = 30) -> str:
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/plain"})
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            if response.status != 200:
+                raise FeedError(f"GET {url} returned HTTP {response.status}")
+            return response.read().decode("utf-8", errors="replace")
+    except HTTPError as exc:
+        raise FeedError(f"GET {url} returned HTTP {exc.code}") from exc
+    except (URLError, TimeoutError) as exc:
+        raise FeedError(f"GET {url} failed: {exc}") from exc

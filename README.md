@@ -1,31 +1,43 @@
 # LPC Lifelines Monitor
 
-Automated situational-awareness monitoring for La Plata County OEM. The first
-module watches La Plata Electric Association's public outage feed, filters
-records to La Plata County, applies temperature-dependent persistence
-thresholds, and sends concise state-change notifications to a dedicated
-GroupMe.
+Read-only public-data aggregation for La Plata County OEM, organized by the
+eight FEMA Community Lifelines. It is a situational-awareness feed, not a
+definitive declaration that a lifeline is stable or unstable.
 
-The monitor is intentionally deterministic. Runtime checks do not call an AI
-model and do not consume ChatGPT credits.
+The monitor is deterministic. Runtime checks do not call an AI model or use
+ChatGPT credits.
 
-## Current module: LPEA power outages
+## Message policy
 
-Every 10 minutes the workflow:
+The workflow checks sources every 10 minutes.
 
-1. Reads LPEA's current summary, outage, and polygon JSON feeds.
-2. Rejects stale source data rather than interpreting it as restoration.
-3. Retrieves the official La Plata County boundary from Census TIGERweb.
-4. Spatially filters outage points to La Plata County.
-5. Retrieves NWS hourly temperature guidance near the largest outage areas.
-6. Applies the configured meter-count and persistence thresholds.
-7. Sends only a new alert, material escalation, or sustained recovery message.
-8. Stores state only when the alert state changes.
+- Outside the daily rollup, GroupMe receives only a new **Tracking** or
+  **Monitor** item or a material worsening of an already-notified item.
+- Recoveries, expirations, and routine changes are stored silently.
+- At approximately **6:30 PM America/Denver**, one combined message reports the
+  current data successfully retrieved from all eight lifeline categories.
+- GroupMe contains only data retrieved in the current check.
+- The tool has no operator input or manual-status feed.
 
-Exact single-customer addresses and coordinates are never included in GroupMe
-messages.
+Tracking and Monitor are notification thresholds for individual observations;
+they are not classifications of the entire FEMA lifeline.
 
-## Default thresholds
+## Automated sources
+
+| FEMA lifeline | Current public data |
+|---|---|
+| Safety & Security | NWS/CAP high-consequence products; active ReadyLaPlata evacuation/access zones |
+| Food, Hydration & Shelter | Shelter, check-in, and animal-support information tied to active ReadyLaPlata incidents |
+| Health & Medical | AirNow monitor records; NWS extreme-temperature products |
+| Energy | LPEA outages spatially filtered to La Plata County; NWS temperature guidance for outage thresholds |
+| Communications | NWS/CAP 911 Telephone Outage Emergency products |
+| Transportation | CDOT COtrip closures and restrictions spatially intersecting La Plata County |
+| Hazardous Materials | NWS/CAP hazardous-materials and radiological products |
+| Water Systems | River forecasts/observations and WPC excessive-rainfall level from the LPC QPF operational monitor |
+
+The daily GroupMe rollup contains only current retrieved data.
+
+## LPEA notification thresholds
 
 | Temperature exposure | Meter threshold | Persistence |
 |---|---:|---:|
@@ -35,47 +47,33 @@ messages.
 | High heat, >= 90 F | 50 | 30 minutes |
 | Any temperature | 500 | Immediate |
 
-The temperature exposure is based on NWS hourly guidance for the next six
-hours. If NWS temperature data are unavailable, the monitor uses the cold tier
-instead of assuming mild conditions.
+Temperature exposure uses NWS hourly guidance for the next six hours. The
+conservative cold-tier threshold is applied internally when temperature
+guidance cannot be retrieved. Exact single-customer addresses and coordinates
+are never included in messages.
 
-These are initial operational defaults, not adopted OEM policy. Edit
-`config.json` after local review.
+These are initial situational-awareness defaults, not adopted OEM policy.
 
 ## Delivery setup
 
-Delivery is disabled by default so a new deployment cannot message an existing
-group accidentally.
+Delivery is disabled by default.
 
-1. Create the dedicated GroupMe group.
-2. Create a GroupMe bot for that group.
-3. Add its bot ID as the repository secret `GROUPME_BOT_ID`.
-4. Set repository variable `DELIVERY_ENABLED` to `true`.
-5. Run the `LPC Lifelines Monitor` workflow manually with `dry_run=true` first.
-6. Run it again with `dry_run=false` to verify delivery.
+1. Create the dedicated GroupMe group and a GroupMe bot for it.
+2. Add the bot ID as repository secret `GROUPME_BOT_ID`.
+3. Set repository variable `DELIVERY_ENABLED` to `true`.
+4. Run the workflow manually to verify delivery.
 
-When delivery is enabled and an alert is due, a missing or rejected GroupMe
-credential causes the workflow to fail explicitly. The monitor never claims a
-message was delivered without a successful GroupMe response.
+When delivery is enabled and a message is due, a missing or rejected GroupMe
+credential fails the workflow explicitly. State is saved only after GroupMe
+accepts a due message.
 
 ## Local use
 
-Python 3.11 or newer is recommended. The runtime has no third-party Python
-dependencies.
+Python 3.11 or newer is recommended. No third-party Python packages are
+required.
 
 ```bash
-python lifelines.py --dry-run --now 2026-12-01T21:30:00-07:00
+python lifelines.py --dry-run
+python lifelines.py --dry-run --force-daily
 python -m unittest discover -s tests -v
 ```
-
-## Planned modules
-
-- CDOT/COtrip highway, pass, closure, and access monitoring
-- Public-warning issuance/update/cancellation and delivery verification
-- Wildfire, fire-weather, smoke, and AQI monitoring
-- Communications and other critical-infrastructure disruptions
-- Reservoir, river, and water-system operational status
-
-Each module should use the same principles: official sources first, geographic
-filtering, explicit data freshness, state-change alerts, protected details,
-and no inference that missing data mean normal conditions.

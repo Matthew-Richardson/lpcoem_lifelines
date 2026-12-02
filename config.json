@@ -1,5 +1,6 @@
 {
   "timezone": "America/Denver",
+  "daily_summary_local_time": "18:30",
   "temperature_lookahead_hours": 6,
   "source_max_age_minutes": 20,
   "immediate_meter_threshold": 500,
@@ -34,5 +35,53 @@
       "meter_threshold": 100,
       "persistence_minutes": 60
     }
-  ]
+  ],
+  "nws_alerts": {
+    "ugc_codes": ["COC067", "COZ019", "COZ022", "COZ207", "COZ294", "COZ295"],
+    "monitor_events": [
+      "Flash Flood Warning",
+      "Tornado Warning",
+      "Severe Thunderstorm Warning",
+      "Extreme Wind Warning",
+      "Civil Emergency Message",
+      "Evacuation Immediate",
+      "Shelter In Place Warning",
+      "Local Area Emergency",
+      "911 Telephone Outage Emergency",
+      "Fire Warning",
+      "Hazardous Materials Warning",
+      "Radiological Hazard Warning"
+    ],
+    "tracking_events": [
+      "Flood Watch",
+      "Red Flag Warning",
+      "Winter Storm Warning",
+      "Blizzard Warning",
+      "Ice Storm Warning",
+      "High Wind Warning",
+      "Extreme Cold Warning",
+      "Excessive Heat Warning"
+    ]
+  },
+  "transportation": {
+    "tracking_terms": [
+      "lane closed",
+      "alternating traffic",
+      "chain law",
+      "traction law",
+      "incident",
+      "crash",
+      "restriction"
+    ],
+    "monitor_terms": [
+      "road closed",
+      "roadway closed",
+      "full closure",
+      "closed in both directions"
+    ]
+  },
+  "water": {
+    "operational_url": "https://raw.githubusercontent.com/Matthew-Richardson/la-plata-qpf-monitor/main/data/operational_latest.json",
+    "max_age_hours": 8
+  }
 }

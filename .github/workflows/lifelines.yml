@@ -8,12 +8,6 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "Evaluate and display any due message without sending it"
-        required: true
-        default: true
-        type: boolean
 
 permissions:
   contents: write
@@ -39,13 +33,8 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
-      - name: Check LPEA lifeline
-        run: |
-          args=()
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "true" ]]; then
-            args+=(--dry-run)
-          fi
-          python lifelines.py "${args[@]}"
+      - name: Check public lifeline feeds
+        run: python lifelines.py
 
       - name: Persist state transitions
         run: |
@@ -58,4 +47,3 @@ jobs:
           git add state/lifelines_state.json
           git commit -m "Update lifelines alert state"
           git push
-

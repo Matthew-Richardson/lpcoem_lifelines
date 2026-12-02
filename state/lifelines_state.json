@@ -1,8 +1,6 @@
 {
-  "alert_active": false,
-  "candidate_since": null,
-  "last_alert_count": 0,
-  "last_alert_tier": null,
-  "last_event_at": null,
-  "recovery_since": null
+  "items": {},
+  "last_daily_summary_date": null,
+  "power_state": {},
+  "version": 2
 }
