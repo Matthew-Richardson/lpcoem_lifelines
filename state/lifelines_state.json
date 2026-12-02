@@ -1,6 +1,23 @@
 {
-  "items": {},
+  "items": {
+    "lpea:aggregate": {
+      "alert_class": null,
+      "fingerprint": "cc39d90683a5e2fc",
+      "last_notified_class": null,
+      "last_notified_fingerprint": null,
+      "last_notified_magnitude": null,
+      "lifeline": "energy",
+      "magnitude": 0.0
+    }
+  },
   "last_daily_summary_date": null,
-  "power_state": {},
+  "power_state": {
+    "alert_active": false,
+    "candidate_since": null,
+    "last_alert_count": 0,
+    "last_alert_tier": null,
+    "last_event_at": null,
+    "recovery_since": null
+  },
   "version": 2
 }
