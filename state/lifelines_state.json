@@ -2,12 +2,12 @@
   "items": {
     "lpea:aggregate": {
       "alert_class": null,
-      "fingerprint": "e8f6644390c3fe2b",
+      "fingerprint": "9c79c1ce59d7f0e9",
       "last_notified_class": null,
       "last_notified_fingerprint": null,
       "last_notified_magnitude": null,
       "lifeline": "energy",
-      "magnitude": 3.0
+      "magnitude": 2.0
     }
   },
   "last_daily_summary_date": "2026-12-13",
