@@ -2,18 +2,19 @@
   "items": {
     "lpea:aggregate": {
       "alert_class": null,
-      "fingerprint": "18ded4af20f23f0e",
+      "fingerprint": "e85e34e93890c0bf",
       "last_notified_class": null,
       "last_notified_fingerprint": null,
       "last_notified_magnitude": null,
       "lifeline": "energy",
-      "magnitude": 0.0
+      "magnitude": 44.0
     }
   },
-  "last_daily_summary_date": "2026-12-21",
+  "last_daily_summary_date": "2026-12-22",
   "power_state": {
     "alert_active": false,
-    "candidate_since": null,
+    "candidate_since": "2026-12-23T03:07:05.963571Z",
+    "candidate_tier": "severe cold",
     "last_alert_count": 0,
     "last_alert_tier": null,
     "last_event_at": null,
