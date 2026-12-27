@@ -1,13 +1,13 @@
 {
   "items": {
     "lpea:aggregate": {
-      "alert_class": "monitor",
-      "fingerprint": "5e15ca93e31c4929",
+      "alert_class": "tracking",
+      "fingerprint": "e805372dceb1a1b1",
       "last_notified_class": "monitor",
       "last_notified_fingerprint": "5e15ca93e31c4929",
       "last_notified_magnitude": 1769.0,
       "lifeline": "energy",
-      "magnitude": 1769.0
+      "magnitude": 1.0
     }
   },
   "last_daily_summary_date": "2026-12-26",
@@ -19,7 +19,7 @@
     "last_alert_threshold": 50,
     "last_alert_tier": "cold",
     "last_event_at": "2026-12-27T07:51:57.828784Z",
-    "recovery_since": null
+    "recovery_since": "2026-12-27T15:03:20.457683Z"
   },
   "version": 2
 }
