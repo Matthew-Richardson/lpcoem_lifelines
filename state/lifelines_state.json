@@ -1,23 +1,24 @@
 {
   "items": {
     "lpea:aggregate": {
-      "alert_class": null,
-      "fingerprint": "6623a7c206827748",
-      "last_notified_class": null,
-      "last_notified_fingerprint": null,
-      "last_notified_magnitude": null,
+      "alert_class": "monitor",
+      "fingerprint": "5e15ca93e31c4929",
+      "last_notified_class": "monitor",
+      "last_notified_fingerprint": "5e15ca93e31c4929",
+      "last_notified_magnitude": 1769.0,
       "lifeline": "energy",
-      "magnitude": 0.0
+      "magnitude": 1769.0
     }
   },
   "last_daily_summary_date": "2026-12-26",
   "power_state": {
-    "alert_active": false,
+    "alert_active": true,
     "candidate_since": null,
     "candidate_tier": "severe cold",
-    "last_alert_count": 0,
-    "last_alert_tier": null,
-    "last_event_at": null,
+    "last_alert_count": 1769,
+    "last_alert_threshold": 50,
+    "last_alert_tier": "cold",
+    "last_event_at": "2026-12-27T07:51:57.828784Z",
     "recovery_since": null
   },
   "version": 2
