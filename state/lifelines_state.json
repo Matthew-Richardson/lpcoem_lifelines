@@ -2,7 +2,7 @@
   "items": {
     "lpea:aggregate": {
       "alert_class": null,
-      "fingerprint": "4ed4a5950448b280",
+      "fingerprint": "78dd2f10dbf3c89f",
       "last_notified_class": "monitor",
       "last_notified_fingerprint": "5e15ca93e31c4929",
       "last_notified_magnitude": 1769.0,
