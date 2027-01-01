@@ -2,18 +2,18 @@
   "items": {
     "lpea:aggregate": {
       "alert_class": null,
-      "fingerprint": "96c267b037c236a4",
+      "fingerprint": "9032da75a64b2f60",
       "last_notified_class": "monitor",
       "last_notified_fingerprint": "5e15ca93e31c4929",
       "last_notified_magnitude": 1769.0,
       "lifeline": "energy",
       "magnitude": 0.0
     },
-    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.da717f0b45fa2bd49f4cdadf116a0be016f18590.001.2": {
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1ac5c8d5d08eadff921bd0600de02898fb85f10e.001.1": {
       "alert_class": "tracking",
-      "fingerprint": "25a5c72a4ed1c284",
+      "fingerprint": "834ed1f22eb4bad4",
       "last_notified_class": "tracking",
-      "last_notified_fingerprint": "25a5c72a4ed1c284",
+      "last_notified_fingerprint": "834ed1f22eb4bad4",
       "last_notified_magnitude": null,
       "lifeline": "safety_security",
       "magnitude": null
