@@ -2,7 +2,7 @@
   "items": {
     "lpea:aggregate": {
       "alert_class": null,
-      "fingerprint": "df1d79ba4f49fb13",
+      "fingerprint": "6834e568ce7141ea",
       "last_notified_class": "monitor",
       "last_notified_fingerprint": "5e15ca93e31c4929",
       "last_notified_magnitude": 1769.0,
@@ -10,7 +10,7 @@
       "magnitude": 0.0
     }
   },
-  "last_daily_summary_date": "2026-12-30",
+  "last_daily_summary_date": "2026-12-31",
   "power_state": {
     "alert_active": false,
     "candidate_since": null,
