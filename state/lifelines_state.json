@@ -2,12 +2,12 @@
   "items": {
     "lpea:aggregate": {
       "alert_class": null,
-      "fingerprint": "bc560b9681cf8e29",
+      "fingerprint": "2779ebb78373970f",
       "last_notified_class": "monitor",
       "last_notified_fingerprint": "5e15ca93e31c4929",
       "last_notified_magnitude": 1769.0,
       "lifeline": "energy",
-      "magnitude": 0.0
+      "magnitude": 1.0
     },
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4c613ba54103f47b859847457a0a9d2172c0391f.001.1": {
       "alert_class": "tracking",
